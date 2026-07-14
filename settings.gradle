@@ -16,6 +16,8 @@ rootProject.name = 'retoClienteAws'
 include ':app-service'
 include ':model'
 include ':usecase'
+include 'repositorios-r2dbc'
 project(':app-service').projectDir = file('./applications/app-service')
 project(':model').projectDir = file('./domain/model')
 project(':usecase').projectDir = file('./domain/usecase')
+project(':repositorios-r2dbc').projectDir = file('./infrastructure/driven-adapters/repositorios-r2dbc')

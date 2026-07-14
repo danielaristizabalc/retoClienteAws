@@ -1,4 +1,3 @@
-##Spring Configuration
 server:
   port: 8080
 spring:
@@ -6,9 +5,32 @@ spring:
     name: retoClienteAws
   devtools:
     add-properties: false
-  h2:
-    console:
-      enabled: true
-      path: /h2
-  profiles:
-    include:
+
+logging:
+  level:
+    root: INFO
+    co.com.pragma: DEBUG
+    org.springframework.data.r2dbc: DEBUG
+    io.r2dbc.postgresql: DEBUG
+
+basedatos:
+  clientes:
+    servidor: ${SPRING_BASE_DATOS_SERVIDOR:localhost}
+    puerto: ${SPRING_BASE_DATOS_PUERTO:5432}
+    base-datos: ${SPRING_BASE_DATOS_BD:clientes}
+    esquema: ${SPRING_BASE_DATOS_ESQUEMA:esqclientes}
+    usuario: ${SPRING_BASE_DATOS_USUARIO:admin}
+    clave: ${SPRING_BASE_DATOS_CLAVE:admin}
+    ssl: ${SPRING_BASE_DATOS_SSL:false}
+    conexiones-iniciales-del-pool: ${SPRING_BASE_DATOS_CONEXIONES_INICIALES_DEL_POOL:2}
+    conexiones-maximas-del-pool: ${SPRING_BASE_DATOS_CONEXIONES_MAXIMAS_DEL_POOL:10}
+    conexiones-minimas-inactivas: ${SPRING_BASE_DATOS_CONEXIONES_MINIMAS_INACTIVAS:2}
+    tiempo-maximo-de-inactividad: ${SPRING_BASE_DATOS_TIEMPO_MAXIMO_DE_INACTIVIDAD:PT3M}
+    tiempo-maximo-de-vida: ${SPRING_BASE_DATOS_TIEMPO_MAXIMO_DE_VIDA:PT14M}
+    tiempo-maximo-de-creacion-de-conexion: ${SPRING_BASE_DATOS_TIEMPO_MAXIMO_DE_CREACION_DE_CONEXION:PT5S}
+    tiempo-maximo-de-validacion: ${SPRING_BASE_DATOS_TIEMPO_MAXIMO_DE_VALIDACION:PT2S}
+    tiempo-de-espera-de-conexion: ${SPRING_BASE_DATOS_TIEMPO_DE_ESPERA_DE_CONEXION:PT5S}
+    tiempo-de-espera-de-ejecucion-sql: ${SPRING_BASE_DATOS_TIEMPO_DE_ESPERA_DE_EJECUCION_SQL:PT15S}
+    tiempo-de-espera-de-bloqueo: ${SPRING_BASE_DATOS_TIEMPO_DE_ESPERA_DE_BLOQUEO:PT3S}
+    consulta-de-validacion: "SELECT 1"
+    intervalo-limpieza-conexiones-inactivas: ${SPRING_BASE_DATOS_INTERVALO_LIMPIEZA_CONEXIONES_INACTIVAS:PT1M}

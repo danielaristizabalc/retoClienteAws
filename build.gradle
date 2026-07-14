@@ -8,6 +8,11 @@ buildscript {
 		pitestVersion = '1.19.0'
 		pitestHistoryVersion = '0.0.1'
         lombokVersion = '1.18.46'
+        objectMapperVersion    = '0.1.0'
+        r2dbcPostgresqlVersion = '1.0.4.RELEASE'
+        postgresqlVersion      = '42.7.3'
+        r2dbcPoolVersion       = '1.0.1.RELEASE'
+
 	}
 }
 
