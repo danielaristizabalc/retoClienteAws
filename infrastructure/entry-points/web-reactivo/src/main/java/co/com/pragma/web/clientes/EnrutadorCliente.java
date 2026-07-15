@@ -1,4 +1,4 @@
-package com.co.pragma.web.clientes;
+package co.com.pragma.web.clientes;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;

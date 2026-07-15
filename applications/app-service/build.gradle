@@ -4,12 +4,12 @@ dependencies {
     implementation project(':model')
     implementation project(':usecase')
     implementation project(':repositorios-r2dbc')
+    implementation project(':entry-points')
+    implementation project(':web-reactivo')
     implementation 'org.springframework.boot:spring-boot-starter'
     runtimeOnly('org.springframework.boot:spring-boot-devtools')
     testImplementation 'com.tngtech.archunit:archunit:1.4.2'
     testImplementation 'tools.jackson.core:jackson-databind'
-    implementation 'org.springframework.boot:spring-boot-starter-data-r2dbc'
-    implementation 'org.springframework.data:spring-data-r2dbc'
 }
 
 tasks.register('explodedJar', Copy) {

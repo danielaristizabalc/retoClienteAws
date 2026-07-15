@@ -5,13 +5,9 @@ spring:
     name: retoClienteAws
   devtools:
     add-properties: false
+  webflux:
+    base-path: /gestor
 
-logging:
-  level:
-    root: INFO
-    co.com.pragma: DEBUG
-    org.springframework.data.r2dbc: DEBUG
-    io.r2dbc.postgresql: DEBUG
 
 basedatos:
   clientes:
@@ -34,3 +30,7 @@ basedatos:
     tiempo-de-espera-de-bloqueo: ${SPRING_BASE_DATOS_TIEMPO_DE_ESPERA_DE_BLOQUEO:PT3S}
     consulta-de-validacion: "SELECT 1"
     intervalo-limpieza-conexiones-inactivas: ${SPRING_BASE_DATOS_INTERVALO_LIMPIEZA_CONEXIONES_INACTIVAS:PT1M}
+
+entradas:
+  enrutador-web:
+    crear-cliente: "/clientes"

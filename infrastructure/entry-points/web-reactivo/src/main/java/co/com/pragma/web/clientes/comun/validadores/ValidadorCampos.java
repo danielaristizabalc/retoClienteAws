@@ -1,5 +1,6 @@
-package com.co.pragma.web.clientes.comun.validadores;
+package co.com.pragma.web.clientes.comun.validadores;
 
+import co.com.pragma.excepciones.ExcepcionDeValidacion;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
@@ -25,7 +26,7 @@ public class ValidadorCampos {
             String mensajes = errores.stream()
                     .map(ConstraintViolation::getMessage)
                     .collect(Collectors.joining(DELIMITADOR_ERRORES));
-            throw new RuntimeException(MENSAJE_ERRORES_VALIDACION + mensajes);
+            throw new ExcepcionDeValidacion(MENSAJE_ERRORES_VALIDACION + mensajes);
         }
     }
 }

@@ -1,10 +1,10 @@
-package com.co.pragma.web.clientes;
+package co.com.pragma.web.clientes;
 
 import co.com.pragma.model.Cliente;
 import co.com.pragma.usecase.cliente.CrearClienteUseCase;
-import com.co.pragma.web.clientes.comun.validadores.ValidadorCampos;
-import com.co.pragma.web.clientes.dto.ClienteResponse;
-import com.co.pragma.web.clientes.dto.CrearClienteRequest;
+import co.com.pragma.web.clientes.comun.validadores.ValidadorCampos;
+import co.com.pragma.web.clientes.dto.ClienteResponse;
+import co.com.pragma.web.clientes.dto.CrearClienteRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
