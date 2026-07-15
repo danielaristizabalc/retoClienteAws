@@ -34,3 +34,4 @@ basedatos:
 entradas:
   enrutador-web:
     crear-cliente: "/clientes"
+    obtener-clientes: "/clientes"
