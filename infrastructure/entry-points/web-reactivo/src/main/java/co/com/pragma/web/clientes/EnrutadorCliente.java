@@ -21,10 +21,14 @@ public class EnrutadorCliente {
     @Value("${entradas.enrutador-web.obtener-clientes}")
     private String obtenerClientes;
 
+    @Value("${entradas.enrutador-web.salud}")
+    private String salud;
+
 
     @Bean
     public RouterFunction<ServerResponse> clienteRoutes(ManejadorCliente manejadorCliente) {
         return route(POST(crearCliente), manejadorCliente::crearCliente)
-                .andRoute(GET(obtenerClientes), manejadorCliente::obtenerClientes);
+                .andRoute(GET(obtenerClientes), manejadorCliente::obtenerClientes)
+                .andRoute(GET(salud), manejadorCliente::salud);
     }
 }

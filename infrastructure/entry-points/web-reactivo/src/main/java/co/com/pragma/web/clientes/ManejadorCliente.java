@@ -8,6 +8,7 @@ import co.com.pragma.web.clientes.dto.ClienteResponse;
 import co.com.pragma.web.clientes.dto.CrearClienteRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.server.ServerRequest;
 import org.springframework.web.reactive.function.server.ServerResponse;
@@ -37,6 +38,12 @@ public class ManejadorCliente {
         return ServerResponse.ok()
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(obtenerClientesUseCase.ejecutar().map(this::toRespuesta), ClienteResponse.class);
+    }
+
+    public Mono<ServerResponse> salud(ServerRequest request) {
+        Objects.requireNonNull(request, "La solicitud es obligatoria");
+
+        return ServerResponse.status(HttpStatus.OK).build();
     }
 
 

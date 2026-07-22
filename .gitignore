@@ -337,3 +337,24 @@ build-cache
 
 ## GitHub copilot instruccions
 .github/
+
+
+text# Directorio local de plugins
+deployment/ecs/.terraform/
+deployment/infra/.terraform/
+
+# Archivos de estado
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+
+# Variables con datos sensibles
+*.tfvars
+*.tfvars.json
+
+# Registros
+crash.log
+crash.*.log
+
+# Archivos pem
+./deployment/certs/us-east-1-bundle.pem

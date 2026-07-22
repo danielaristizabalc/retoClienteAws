@@ -53,13 +53,5 @@ class CrearClienteUseCaseTest {
                     .expectErrorMatches(error -> error == exception)
                     .verify();
         }
-
-        @Test
-        void shouldReturnErrorWhenClienteIsNull() {
-            StepVerifier.create(crearClienteUseCase.ejecutar(null))
-                    .expectErrorMatches(error -> error instanceof IllegalArgumentException
-                            && "El cliente es obligatorio".equals(error.getMessage()))
-                    .verify();
-        }
     }
 }

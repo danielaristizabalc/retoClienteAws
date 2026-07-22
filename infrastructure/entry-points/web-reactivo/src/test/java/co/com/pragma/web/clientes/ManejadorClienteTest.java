@@ -25,6 +25,7 @@ import static org.mockito.Mockito.when;
 class ManejadorClienteTest {
 
     private static final String CLIENTES_PATH = "/clientes";
+    private static final String HEALTH_PATH = "/health";
     private static final String NUMERO_IDENTIFICACION_1 = "123456789";
     private static final String NOMBRE_1 = "Ana Lopez";
     private static final String EMAIL_1 = "ana.lopez@mail.com";
@@ -52,6 +53,7 @@ class ManejadorClienteTest {
         EnrutadorCliente enrutadorCliente = new EnrutadorCliente();
         ReflectionTestUtils.setField(enrutadorCliente, "crearCliente", CLIENTES_PATH);
         ReflectionTestUtils.setField(enrutadorCliente, "obtenerClientes", CLIENTES_PATH);
+        ReflectionTestUtils.setField(enrutadorCliente, "salud", HEALTH_PATH);
 
         webTestClient = WebTestClient.bindToRouterFunction(enrutadorCliente.clienteRoutes(manejadorCliente)).build();
     }
@@ -142,6 +144,19 @@ class ManejadorClienteTest {
                     .uri(CLIENTES_PATH)
                     .exchange()
                     .expectStatus().is5xxServerError();
+        }
+    }
+
+    @Nested
+    class Salud {
+
+        @Test
+        void shouldReturnOkWhenHealthEndpointIsCalled() {
+            webTestClient.get()
+                    .uri(HEALTH_PATH)
+                    .exchange()
+                    .expectStatus().isOk()
+                    .expectBody().isEmpty();
         }
     }
 }

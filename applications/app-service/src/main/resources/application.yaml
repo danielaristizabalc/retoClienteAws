@@ -8,16 +8,23 @@ spring:
   webflux:
     base-path: /gestor
 
+logging:
+  level:
+    sura.generadordoc: DEBUG
+    org.springframework.r2dbc: WARN
+    io.r2dbc.postgresql: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %5p [%t] %-40.40logger{39} : %m%n"
 
 basedatos:
   clientes:
     servidor: ${SPRING_BASE_DATOS_SERVIDOR:localhost}
     puerto: ${SPRING_BASE_DATOS_PUERTO:5432}
-    base-datos: ${SPRING_BASE_DATOS_BD:clientes}
-    esquema: ${SPRING_BASE_DATOS_ESQUEMA:esqclientes}
-    usuario: ${SPRING_BASE_DATOS_USUARIO:admin}
-    clave: ${SPRING_BASE_DATOS_CLAVE:admin}
-    ssl: ${SPRING_BASE_DATOS_SSL:false}
+    base-datos: ${SPRING_BASE_DATOS_BD:bd}
+    esquema: ${SPRING_BASE_DATOS_ESQUEMA:esquema}
+    usuario: ${SPRING_BASE_DATOS_USUARIO:usuario}
+    clave: ${SPRING_BASE_DATOS_CLAVE:clave}
+    ssl: ${SPRING_BASE_DATOS_SSL:true}
     conexiones-iniciales-del-pool: ${SPRING_BASE_DATOS_CONEXIONES_INICIALES_DEL_POOL:2}
     conexiones-maximas-del-pool: ${SPRING_BASE_DATOS_CONEXIONES_MAXIMAS_DEL_POOL:10}
     conexiones-minimas-inactivas: ${SPRING_BASE_DATOS_CONEXIONES_MINIMAS_INACTIVAS:2}
@@ -35,3 +42,4 @@ entradas:
   enrutador-web:
     crear-cliente: "/clientes"
     obtener-clientes: "/clientes"
+    salud: "/health"
